@@ -90,7 +90,7 @@ export function ExcavatorScene({ progress }: ExcavatorSceneProps) {
 }
 
 function MotionExcavatorRig({ progress }: { progress: MotionValue<number> }) {
-  const [currentProgress, setCurrentProgress] = useTransformState(progress)
+  const [currentProgress] = useTransformState(progress)
   return <ExcavatorRig progress={currentProgress} />
 }
 
