@@ -66,7 +66,7 @@ export function Hero() {
     <section id="top" className="relative bg-pit-900">
       {/* Tall track: 340vh of scroll drives one pinned frame. */}
       <div ref={ref} className="relative h-[340vh]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden pt-[72px]">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
           {/* --- backdrop -------------------------------------------- */}
           <div className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-grid opacity-[0.5]" />
@@ -84,7 +84,11 @@ export function Hero() {
             <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-pit-900 to-transparent" />
           </div>
 
-          <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 sm:px-8">
+          {/* The navbar clearance lives here, not on the pinned frame: `h-full`
+              resolves against the frame's full height, so padding on the frame
+              pushed this column 72px past the bottom of the viewport and took
+              the progress rail off screen with it. */}
+          <div className="mx-auto flex h-full max-w-[1400px] flex-col px-5 pt-[72px] sm:px-8">
             <div className="grid flex-1 items-center gap-6 lg:grid-cols-[0.66fr_1.34fr]">
               {/* --- copy column ------------------------------------- */}
               <div className="relative order-2 lg:order-1">
@@ -94,7 +98,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.7, delay: 0.2 }}
-                    className="mb-7 inline-flex items-center gap-3 rounded-full border border-amber-brand/25 bg-amber-brand/[0.07] py-1.5 pl-2 pr-4"
+                    className="mb-5 inline-flex items-center gap-3 rounded-full border border-amber-brand/25 bg-amber-brand/[0.07] py-1.5 pl-2 pr-4"
                   >
                     <span className="relative grid h-6 w-6 place-items-center">
                       <span className="absolute inset-0 rounded-full bg-amber-brand/30 [animation:pulse-ring_2.4s_ease-out_infinite]" />
@@ -127,7 +131,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 22 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                    className="mt-7 max-w-md text-[1rem] leading-relaxed text-steel-400"
+                    className="mt-5 max-w-md text-[1rem] leading-relaxed text-steel-400"
                   >
                     Pumps, motors, valves, cylinders, hose and complete power units — supplied
                     for immediate delivery, crimped and commissioned on site, and backed by 25
@@ -138,7 +142,7 @@ export function Hero() {
                     initial={{ opacity: 0, y: 22 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 1, ease: [0.16, 1, 0.3, 1] }}
-                    className="mt-8 flex flex-wrap items-center gap-4"
+                    className="mt-6 flex flex-wrap items-center gap-4"
                   >
                     <Button href="#contact" size="lg" icon={<ArrowIcon className="h-4 w-4" />}>
                       Get a quote
@@ -152,7 +156,7 @@ export function Hero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.9, delay: 1.25 }}
-                    className="mt-9 hidden flex-wrap gap-x-7 gap-y-3 sm:flex"
+                    className="mt-6 hidden flex-wrap gap-x-7 gap-y-3 sm:flex"
                   >
                     {PROOF.map((item) => (
                       <li key={item} className="flex items-center gap-2.5 text-sm text-steel-300">
@@ -216,7 +220,7 @@ export function Hero() {
                     padding — width the drawing can use without taking any from
                     the copy column, and it stops at the container edge so it
                     can never be clipped by the frame's `overflow-hidden`. */}
-                <div className="relative mx-auto h-full min-h-[300px] w-full max-w-[1200px] lg:w-[calc(100%+2rem)] lg:-translate-y-[12%]">
+                <div className="relative mx-auto h-full min-h-[300px] w-full max-w-[1200px] lg:w-[calc(100%+2rem)] lg:-translate-y-[10%]">
                   <ExcavatorRig progress={t} />
                 </div>
               </div>
